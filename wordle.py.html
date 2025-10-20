@@ -1,0 +1,145 @@
+<html>
+<head>
+<title>wordle.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #7a7e85;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+wordle.py</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">string</span>
+<span class="s0">from </span><span class="s1">ctypes </span><span class="s0">import </span><span class="s1">wstring_at</span>
+
+<span class="s1">WORD_LENGTH </span><span class="s2">= </span><span class="s3">5</span>
+
+<span class="s4"># Function</span>
+<span class="s0">def </span><span class="s1">read_dictionary</span><span class="s2">(</span><span class="s1">file_name</span><span class="s2">):</span>
+    <span class="s1">new_dictionary_list </span><span class="s2">= []</span>
+    <span class="s1">of </span><span class="s2">= </span><span class="s1">open</span><span class="s2">(</span><span class="s1">file_name</span><span class="s2">)</span>
+
+    <span class="s0">for </span><span class="s1">lines </span><span class="s0">in </span><span class="s1">of</span><span class="s2">.</span><span class="s1">readlines</span><span class="s2">():</span>
+        <span class="s1">new_line </span><span class="s2">= </span><span class="s1">lines</span><span class="s2">.</span><span class="s1">lower</span><span class="s2">().</span><span class="s1">strip</span><span class="s2">()</span>
+        <span class="s1">new_dictionary_list</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">new_line</span><span class="s2">)</span>
+    <span class="s0">return </span><span class="s1">new_dictionary_list </span><span class="s4"># a list of strings with lowercase letters</span>
+
+<span class="s0">def </span><span class="s1">enter_a_word </span><span class="s2">(</span><span class="s1">word_type</span><span class="s2">, </span><span class="s1">num_letters </span><span class="s2">= </span><span class="s3">5</span><span class="s2">):</span>
+
+    <span class="s1">a_word </span><span class="s2">= </span><span class="s1">str</span><span class="s2">(</span><span class="s1">input</span><span class="s2">(</span><span class="s5">f'Enter the secret </span><span class="s0">{</span><span class="s1">num_letters</span><span class="s0">}</span><span class="s5">-letter </span><span class="s0">{</span><span class="s1">word_type</span><span class="s0">} </span><span class="s5">word: '</span><span class="s2">).</span><span class="s1">strip</span><span class="s2">()) </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+    <span class="s1">a_word </span><span class="s2">= </span><span class="s1">a_word</span><span class="s2">.</span><span class="s1">lower</span><span class="s2">().</span><span class="s1">strip</span><span class="s2">()</span>
+
+    <span class="s0">return </span><span class="s1">a_word  </span><span class="s4"># a string with lowercase letters</span>
+
+
+<span class="s0">def </span><span class="s1">is_it_a_word </span><span class="s2">(</span><span class="s1">input_word</span><span class="s2">, </span><span class="s1">dictionary_list</span><span class="s2">):</span>
+    <span class="s0">if </span><span class="s1">input_word </span><span class="s0">in </span><span class="s1">dictionary_list</span><span class="s2">:</span>
+        <span class="s1">is_word </span><span class="s2">= </span><span class="s0">True </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+    <span class="s0">else</span><span class="s2">:</span>
+        <span class="s1">is_word </span><span class="s2">= </span><span class="s0">False</span>
+    <span class="s0">return </span><span class="s1">is_word </span><span class="s4"># Boolean variable</span>
+
+<span class="s0">def </span><span class="s1">enter_and_check</span><span class="s2">(</span><span class="s1">word_type</span><span class="s2">, </span><span class="s1">dictionary_list</span><span class="s2">):</span>
+    <span class="s1">in_word </span><span class="s2">= </span><span class="s1">enter_a_word</span><span class="s2">(</span><span class="s1">word_type</span><span class="s2">) </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+    <span class="s1">reel </span><span class="s2">= </span><span class="s1">is_it_a_word</span><span class="s2">(</span><span class="s1">in_word</span><span class="s2">, </span><span class="s1">dictionary_list</span><span class="s2">)</span>
+
+    <span class="s0">while True</span><span class="s2">:</span>
+        <span class="s0">if not </span><span class="s1">reel</span><span class="s2">:</span>
+            <span class="s1">print</span><span class="s2">(</span><span class="s5">f'You entered a </span><span class="s0">{</span><span class="s1">len</span><span class="s2">(</span><span class="s1">in_word</span><span class="s2">)</span><span class="s0">}</span><span class="s5">-letter word that is not in the dictionary.</span><span class="s0">\n</span><span class="s5">Please try again!'</span><span class="s2">)</span>
+            <span class="s1">in_word </span><span class="s2">= </span><span class="s1">enter_a_word</span><span class="s2">(</span><span class="s1">word_type</span><span class="s2">)</span>
+            <span class="s1">reel </span><span class="s2">= </span><span class="s1">is_it_a_word</span><span class="s2">(</span><span class="s1">in_word</span><span class="s2">, </span><span class="s1">dictionary_list</span><span class="s2">)</span>
+
+        <span class="s0">if </span><span class="s1">reel </span><span class="s0">and </span><span class="s1">len</span><span class="s2">(</span><span class="s1">in_word</span><span class="s2">) != </span><span class="s3">5</span><span class="s2">:</span>
+            <span class="s1">print</span><span class="s2">(</span><span class="s5">f'You entered a </span><span class="s0">{</span><span class="s1">len</span><span class="s2">(</span><span class="s1">in_word</span><span class="s2">)</span><span class="s0">}</span><span class="s5">-letter word that is in the dictionary.</span><span class="s0">\n</span><span class="s5">Please try again!'</span><span class="s2">)</span>
+            <span class="s1">in_word </span><span class="s2">= </span><span class="s1">enter_a_word</span><span class="s2">(</span><span class="s1">word_type</span><span class="s2">)</span>
+            <span class="s1">reel </span><span class="s2">= </span><span class="s1">is_it_a_word</span><span class="s2">(</span><span class="s1">in_word</span><span class="s2">, </span><span class="s1">dictionary_list</span><span class="s2">)</span>
+
+        <span class="s0">if </span><span class="s1">reel </span><span class="s0">and </span><span class="s1">len</span><span class="s2">(</span><span class="s1">in_word</span><span class="s2">) == </span><span class="s3">5</span><span class="s2">:</span>
+            <span class="s0">break</span>
+
+    <span class="s1">in_dict </span><span class="s2">= </span><span class="s3">0 </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+    <span class="s1">length </span><span class="s2">= </span><span class="s3">0 </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+
+    <span class="s0">return </span><span class="s1">in_word </span><span class="s4"># a string - valid input word</span>
+
+<span class="s0">def </span><span class="s1">compare_words </span><span class="s2">(</span><span class="s1">player</span><span class="s2">, </span><span class="s1">secret</span><span class="s2">):</span>
+    <span class="s0">global </span><span class="s1">remaining_alphabet</span>
+    <span class="s0">global </span><span class="s1">in_secret_word_correct_spot</span>
+    <span class="s0">global </span><span class="s1">in_secret_word_somewhere</span>
+    <span class="s0">global </span><span class="s1">not_in_secret_word</span>
+
+    <span class="s1">final </span><span class="s2">= </span><span class="s5">'' </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+    <span class="s1">in_correct_spot </span><span class="s2">= </span><span class="s3">0 </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+
+    <span class="s0">for </span><span class="s1">i </span><span class="s0">in </span><span class="s1">range</span><span class="s2">(</span><span class="s1">len</span><span class="s2">(</span><span class="s1">player</span><span class="s2">)):</span>
+        <span class="s0">if </span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] == </span><span class="s1">secret</span><span class="s2">[</span><span class="s1">i</span><span class="s2">]:</span>
+            <span class="s1">in_correct_spot </span><span class="s2">+= </span><span class="s3">1</span>
+            <span class="s1">final </span><span class="s2">+= </span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">]</span>
+            <span class="s0">if </span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] </span><span class="s0">not in </span><span class="s1">in_secret_word_correct_spot</span><span class="s2">:</span>
+                <span class="s1">in_secret_word_correct_spot</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">])</span>
+        <span class="s0">elif </span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] </span><span class="s0">in </span><span class="s1">secret</span><span class="s2">:</span>
+            <span class="s1">final </span><span class="s2">+= </span><span class="s5">f'(</span><span class="s0">{</span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">]</span><span class="s0">}</span><span class="s5">)'</span>
+            <span class="s0">if </span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] </span><span class="s0">not in </span><span class="s1">in_secret_word_somewhere</span><span class="s2">:</span>
+                <span class="s1">in_secret_word_somewhere</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">])</span>
+        <span class="s0">else</span><span class="s2">:</span>
+            <span class="s1">final </span><span class="s2">+= </span><span class="s5">'_'</span>
+            <span class="s0">if </span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] </span><span class="s0">not in </span><span class="s1">not_in_secret_word</span><span class="s2">:</span>
+                <span class="s1">not_in_secret_word</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">])</span>
+
+        <span class="s0">if </span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] </span><span class="s0">in </span><span class="s1">remaining_alphabet</span><span class="s2">:</span>
+            <span class="s1">remaining_alphabet</span><span class="s2">.</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">player</span><span class="s2">[</span><span class="s1">i</span><span class="s2">])</span>
+
+    <span class="s0">return </span><span class="s1">final</span><span class="s2">, </span><span class="s1">in_correct_spot </span><span class="s4"># returns a string and an integer</span>
+
+
+<span class="s4"># Main Game Code</span>
+<span class="s1">print</span><span class="s2">(</span><span class="s5">'Welcome to new and improved Wordle - CECS 174 edition!'</span><span class="s2">)</span>
+
+<span class="s1">alphabet_string </span><span class="s2">= </span><span class="s1">string</span><span class="s2">.</span><span class="s1">ascii_lowercase </span><span class="s4"># create a string of all lowercase letters</span>
+
+<span class="s4"># Initializes the lists</span>
+<span class="s1">remaining_alphabet </span><span class="s2">= </span><span class="s1">list</span><span class="s2">(</span><span class="s1">alphabet_string</span><span class="s2">)</span>
+<span class="s1">in_secret_word_correct_spot </span><span class="s2">= []</span>
+<span class="s1">in_secret_word_somewhere </span><span class="s2">= []</span>
+<span class="s1">not_in_secret_word </span><span class="s2">= []</span>
+
+<span class="s1">words_list </span><span class="s2">= </span><span class="s1">read_dictionary</span><span class="s2">(</span><span class="s5">'project4_dictionary.txt'</span><span class="s2">) </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+
+<span class="s1">secret_word </span><span class="s2">= </span><span class="s1">enter_and_check</span><span class="s2">(</span><span class="s5">'secret'</span><span class="s2">, </span><span class="s1">words_list</span><span class="s2">)  </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+
+<span class="s1">attempts </span><span class="s2">= </span><span class="s1">int</span><span class="s2">(</span><span class="s1">input</span><span class="s2">(</span><span class="s5">'Input allowed number of attempts: '</span><span class="s2">)) </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+<span class="s1">N </span><span class="s2">= </span><span class="s1">attempts </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+
+
+<span class="s4"># your code goes here</span>
+<span class="s0">for </span><span class="s1">i </span><span class="s0">in </span><span class="s1">range</span><span class="s2">(</span><span class="s3">1</span><span class="s2">, </span><span class="s1">N</span><span class="s2">+</span><span class="s3">1</span><span class="s2">):</span>
+
+    <span class="s1">print</span><span class="s2">(</span><span class="s5">f'Enter your attempt #</span><span class="s0">{</span><span class="s1">i</span><span class="s0">}</span><span class="s5">'</span><span class="s2">)</span>
+    <span class="s1">player_word </span><span class="s2">= </span><span class="s1">enter_and_check</span><span class="s2">(</span><span class="s5">'player'</span><span class="s2">, </span><span class="s1">words_list</span><span class="s2">) </span><span class="s4"># replace the right-hand side with the correct instructions, use indentation if needed</span>
+    <span class="s1">final_word</span><span class="s2">, </span><span class="s1">letter_in_the_right_spot </span><span class="s2">= </span><span class="s1">compare_words</span><span class="s2">(</span><span class="s1">player_word</span><span class="s2">, </span><span class="s1">secret_word</span><span class="s2">) </span><span class="s4"># the number of letters that are the same, and in the same position in the player_word and the</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s5">f'Letters in the right spot: </span><span class="s0">{</span><span class="s1">letter_in_the_right_spot</span><span class="s0">}</span><span class="s5">'</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s5">f'You guessed letters of the secret_word: </span><span class="s0">{</span><span class="s1">final_word</span><span class="s0">}</span><span class="s5">'</span><span class="s2">)</span>
+
+    <span class="s1">print</span><span class="s2">(</span><span class="s5">f'Previously attempted letters that are in the correct spot of the secret_word</span><span class="s0">\n{</span><span class="s1">in_secret_word_correct_spot</span><span class="s0">}</span><span class="s5">'</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s5">f'Previously attempted letters that are in some spot of secret_word:</span><span class="s0">\n{</span><span class="s1">in_secret_word_somewhere</span><span class="s0">}</span><span class="s5">'</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s5">f'Previously attempted letters that are not in the secret_word:</span><span class="s0">\n{</span><span class="s1">not_in_secret_word</span><span class="s0">}</span><span class="s5">'</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s5">f'Remaining letters of the alphabet that have not been tried:</span><span class="s0">\n{</span><span class="s1">remaining_alphabet</span><span class="s0">}</span><span class="s5">'</span><span class="s2">)</span>
+
+    <span class="s0">if </span><span class="s1">final_word </span><span class="s2">== </span><span class="s1">secret_word</span><span class="s2">:</span>
+        <span class="s1">print</span><span class="s2">(</span><span class="s5">f'Congrats you won using </span><span class="s0">{</span><span class="s1">i</span><span class="s0">} </span><span class="s5">attempt(s)'</span><span class="s2">)</span>
+        <span class="s0">break</span>
+
+    <span class="s0">if </span><span class="s1">N </span><span class="s2">== </span><span class="s1">i</span><span class="s2">:</span>
+        <span class="s1">print</span><span class="s2">(</span><span class="s5">f'You already used #</span><span class="s0">{</span><span class="s1">N</span><span class="s0">} </span><span class="s5">attempts. Better luck tomorrow!'</span><span class="s2">)</span>
+        <span class="s0">break</span>
+</pre>
+</body>
+</html>
